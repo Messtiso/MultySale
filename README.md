@@ -1,5 +1,7 @@
 # MultySell – Resale Inventory Made Simple
 
+[![Tests](https://github.com/Messtiso/MultySell/actions/workflows/tests.yml/badge.svg)](https://github.com/Messtiso/MultySell/actions/workflows/tests.yml)
+
 A Python-based command-line application designed to help manage and track clothing resale listings across multiple platforms.
 
 This project was built to solve a real-world problem by creating a central system to organise inventory, manage listings, and track sales in a simple and efficient way.
@@ -42,30 +44,53 @@ This project was built to solve a real-world problem by creating a central syste
 
 - Python  
 - SQLite  
-- VS Code  
+- pytest  
+- GitHub Actions  
 - Git & GitHub  
 
 ---
 
 ## How to Run
 
-1. Clone the repository  
-2. Navigate into the project folder  
-3. Create a virtual environment:
+No external packages are needed to run the app; it only uses Python's standard library.
 
-   python -m venv .venv  
+```bash
+git clone https://github.com/Messtiso/MultySell.git
+cd MultySell
+python src/main.py
+```
 
-4. Activate the environment  
+The SQLite database is created automatically at `database/multysell.db` on first run. To use a different file, set the `MULTYSELL_DB` environment variable.
 
-   Windows:  
-   .venv\Scripts\Activate  
+---
 
-   Mac:  
-   source .venv/bin/activate  
+## Running the Tests
 
-5. Run the application:
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest
+```
 
-   python src/main.py  
+Each test runs against its own temporary database, so your real inventory is never touched. The tests also check that the field whitelist in `update_item_field` blocks SQL injection through column names.
+
+---
+
+## Project Structure
+
+```
+MultySell/
+├── src/
+│   ├── main.py                   # Entry point
+│   ├── cli/menu.py               # Menus and user input
+│   ├── services/item_service.py  # Business logic and SQL queries
+│   └── db/database.py            # Connection and schema
+├── tests/                        # pytest suite
+└── database/                     # SQLite file (created on first run, not committed)
+```
+
+The CLI, service and database layers are kept separate so the logic can be tested without the menus, and a GUI or web front end could reuse the same services.
 
 ---
 
@@ -85,10 +110,10 @@ This project was built to solve a real-world problem by creating a central syste
 - Inventory sorting and filtering  
 - Profit tracking and analytics  
 - Improved CLI styling  
-- Potential GUI or web-based version  
+- Potential GUI or web-based version
 
 ---
 
-## End
+## Licence
 
-I hope this tool helps simplify your resale workflow :)
+[MIT](LICENSE)

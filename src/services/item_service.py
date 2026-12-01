@@ -6,7 +6,7 @@ def add_item(title, brand, category, size, condition, colour, price, photo_path)
     cursor = connection.cursor()
 
     cursor.execute("""
-        INSERT  INTO items (
+        INSERT INTO items (
             title, brand, category, size, condition, colour, price, photo_path
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -62,9 +62,10 @@ def update_item_field(item_id, field_name, new_value):
         "title", "brand", "category", "size", "condition", "colour", "price", "photo_path", "status", "listed_platforms", "sold_price", "sold_platform"
     ]
 
+    # Field names can't be passed as SQL parameters, so only allow known
+    # columns here. This prevents SQL injection through field_name.
     if field_name not in allowed_fields:
-        print("Invalid field selected.")
-        return
+        raise ValueError(f"Invalid field: {field_name}")
     
     connection = get_connection()
     cursor = connection.cursor()
