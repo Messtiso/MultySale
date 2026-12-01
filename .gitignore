@@ -14,3 +14,8 @@ Thumbs.db
 
 # VS Code
 .vscode/
+# Local database (created automatically on first run)
+database/*.db
+
+# Testing
+.pytest_cache/
